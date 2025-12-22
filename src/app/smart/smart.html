@@ -1,0 +1,16 @@
+<app-registration
+  [registrationToken]="token | formatToken"
+  (registrationCompleted)="onRegistrationSuccess()"
+>
+  <h1 [class]="token | lowercase" (click)="onRegistrationSuccess($event)">Welcome to a moderator pool!</h1>
+</app-registration>
+
+<input [(ngModel)]="token"/>
+
+<!-- Is a huge performance issue -->
+<p>Your formatted token is: {{ formattedToken }} {{ someObject | json }} {{ date | date: 'HH:mm' }}</p>
+
+<!-- should happen in a different part of the application -->
+<app-registration>
+  <h1 class="{{ 'some-class' }}">Welcome to a user pool!</h1>
+</app-registration>
