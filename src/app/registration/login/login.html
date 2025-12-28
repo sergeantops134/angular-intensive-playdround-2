@@ -35,7 +35,7 @@
   Everything is fine!
 </ng-template>
 
-<button *appRandomlyShow [attr.myCustomAttribute]="20">Login</button>
+<button #logInButton *appRandomlyShow [attr.myCustomAttribute]="20">Login {{ getNUmber() | async }}</button>
 
 <ng-template #errorIcon let-url="customUrl">
   <img [appHandleEvent]="'click'" (appHandleEventChange)="" (click)="" src="{{ url }}" alt="Error icon">
