@@ -1,0 +1,50 @@
+<h2 [class.padding-15]="conditionFalse">Log in now!</h2>
+
+<img [ngSrc]="'https://mock.url'" alt="Logo">
+
+
+<ng-container *ngSwitch="conditionType">
+  <ng-container *ngSwitchCase="'type1'">
+    <p
+      [ngClass]="{
+        'padding-10': conditionTrue
+      }"
+    >Login here to gain an access to all features.</p>
+  </ng-container>
+  <ng-container *ngSwitchCase="'type2'">
+    <p>Login here to gain an access to all features!</p>
+  </ng-container>
+  <ng-container *ngSwitchDefault>
+    <p>Login here to gain an access to all features!!</p>
+  </ng-container>
+</ng-container>
+
+
+
+<input [ngStyle]="{
+  'padding.px': conditionTrue ? 10 : 15
+}" type="text"/>
+
+<ng-container *ngIf="errors.length; else noErrors">
+  <div *ngFor="let error of errors; trackBy: trackByFn" class="error-container">
+    <span>{{ error.message }}<ng-container *ngTemplateOutlet="errorIcon, context: { customUrl: error.icon }"></ng-container></span>
+  </div>
+</ng-container>
+
+<ng-template #noErrors>
+  Everything is fine!
+</ng-template>
+
+<button *appRandomlyShow [attr.myCustomAttribute]="20">Login</button>
+
+<ng-template #errorIcon let-url="customUrl">
+  <img [appHandleEvent]="'click'" (appHandleEventChange)="" (click)="" src="{{ url }}" alt="Error icon">
+</ng-template>
+
+<!-- THis happen internally when you use structural directive with * -->
+<!--<ng-template [ngTemplateOutlet]="errorIcon"></ng-template>-->
+
+<!-- This is not a template variable! -->
+<!--<div #divErrorIcon>-->
+<!--  <img src="https://mock.url" alt="Error icon">-->
+<!--</div>-->
