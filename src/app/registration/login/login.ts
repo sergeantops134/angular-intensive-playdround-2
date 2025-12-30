@@ -1,4 +1,14 @@
-import { Component, ElementRef, inject, OnInit, ViewChild } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  Inject,
+  inject,
+  InjectionToken,
+  OnInit,
+  Optional,
+  Renderer2, Self,
+  ViewChild
+} from '@angular/core';
 import {
   AsyncPipe,
   NgClass,
@@ -14,6 +24,9 @@ import { RandomlyShow } from '../randomly-show';
 import { HandleEvent } from '../handle-event';
 import { bufferTime, filter, from, fromEvent, interval, map, Observable, of, switchMap, take, tap, timer } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
+import { Registration } from '../registration';
+
+const token = new InjectionToken('My token');
 
 @Component({
   selector: 'app-login',
@@ -29,6 +42,20 @@ import { HttpClient } from '@angular/common/http';
     RandomlyShow,
     HandleEvent,
     AsyncPipe
+  ],
+  providers: [
+    Registration,
+    // { // this is implicitly created provider
+    //   provide: Registration,
+    //   useClass: Registration
+    // }
+    {
+      provide: token,
+      useFactory: () => {
+        const condition = Math.random() > 0.5;
+        return condition ? Registration : HttpClient;
+      }
+    }
   ],
   templateUrl: './login.html',
   styleUrl: './login.scss',
@@ -53,6 +80,11 @@ export class Login implements OnInit {
     ];
 
     public http = inject(HttpClient);
+    public localRegistration = inject(Registration, { self: true });
+    public globalRegistration = inject(Registration, { skipSelf: true });
+
+    constructor(public renderer: Renderer2, @Self() @Optional() @Inject(token) public myDependency: unknown) {
+    }
 
     public ngOnInit(): void {
       interval(100) // observable creation
