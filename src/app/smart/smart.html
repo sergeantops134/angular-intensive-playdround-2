@@ -7,6 +7,32 @@
 
 <input [(ngModel)]="token"/>
 
+<ng-container *ngFor="let todo of todos">
+  {{ todo | json }}
+</ng-container>
+
+<ng-container *ngFor="let todo of todos">
+  {{ todo | json }}
+</ng-container>
+
+<ng-container *ngIf="todos$ | async as localTodos">
+  <ng-container *ngFor="let todo of localTodos">
+    {{ todo | json }}
+  </ng-container>
+
+  <ng-container *ngFor="let todo of localTodos">
+    {{ todo | json }}
+  </ng-container>
+</ng-container>
+
+
+<ng-container *ngIf="randomNumber$">
+  <p>{{ randomNumber$ | async }}</p>
+</ng-container>
+
+
+
+
 <!-- Is a huge performance issue -->
 <p>Your formatted token is: {{ formattedToken }} {{ someObject | json }} {{ date | date: 'HH:mm' }}</p>
 
