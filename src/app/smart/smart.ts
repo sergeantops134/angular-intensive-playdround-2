@@ -15,9 +15,11 @@ import { AsyncPipe, DatePipe, JsonPipe, LowerCasePipe, NgForOf, NgIf } from '@an
 import { TodosApiService } from './todos-api.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { interval, map, Observable, tap } from 'rxjs';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'app-smart',
+  standalone: true,
   imports: [
     Registration,
     FormsModule,
@@ -48,9 +50,19 @@ export class Smart implements OnInit {
 
   private readonly cdr: ChangeDetectorRef = inject(ChangeDetectorRef);
   private readonly todosApiService = inject(TodosApiService);
+  private readonly activateRoute: ActivatedRoute = inject(ActivatedRoute);
+  private readonly router: Router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
 
   public ngOnInit(): void {
+    this.activateRoute.paramMap.subscribe(params => console.log(params.get('productId')));
+    this.activateRoute.queryParams.subscribe(console.log);
+
+    // just a demo, shouldn't happen in the onInit
+    void this.router.navigate(['../', 'anotherProductId'], { relativeTo: this.activateRoute });
+
+    console.log(this.activateRoute.snapshot.queryParams); // you are going to read filtering state from the example tight there
+
     this.todosApiService.getTodos()
       .pipe(
         takeUntilDestroyed(this.destroyRef)
