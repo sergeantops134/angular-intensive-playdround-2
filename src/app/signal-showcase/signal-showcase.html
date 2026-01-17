@@ -1,0 +1,35 @@
+@let age = user().age + 2;
+<p #userParagraph>Current user: {{ user().name }}, {{ age }}</p>
+
+@switch (age) {
+  @case (18) {
+    @let localVar = 45;
+    <span>You are 18 years old! {{ localVar }}</span>
+  }
+  @default {
+    <span>You are not 18 years old!</span>
+  }
+}
+
+@if (condition(); as localName) {
+  true!
+} @else {
+  false =<
+}
+
+
+<p [class]="internalGreetingClass()">{{ greeting() }} @if (!condition()) { plain text }</p>
+
+<button (click)="logOut()">Log Out</button>
+
+
+@for (user of users(); track user.name) {
+  @defer (on viewport) {
+    @if ($first) {
+      <span>First user:</span>
+    }
+    <span>{{ user.name }}</span>
+  } @placeholder () {
+    <span>Loading...</span>
+  }
+}

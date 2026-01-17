@@ -3,6 +3,7 @@ import { debounceTime, distinctUntilChanged, filter, Observable, of, switchMap, 
 import { AsyncPipe, JsonPipe, NgForOf } from '@angular/common';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CvaShowcase } from './cva-showcase/cva-showcase';
+import { SignalShowcase } from '../../signal-showcase/signal-showcase';
 
 @Component({
   selector: 'app-user-search',
@@ -12,6 +13,7 @@ import { CvaShowcase } from './cva-showcase/cva-showcase';
     JsonPipe,
     ReactiveFormsModule,
     CvaShowcase,
+    SignalShowcase,
   ],
   templateUrl: './user-search.html',
   styleUrl: './user-search.scss',
